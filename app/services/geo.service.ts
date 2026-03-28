@@ -17,9 +17,23 @@ export async function getIp(): Promise<string> {
 
 export async function getLocation(ip: string): Promise<LocationType> {
   try {
-    const response = await fetch(`http://ip-api.com/json/${ip}`);
-    const data: LocationType = await response.json();
-    return data;
+    const response = await fetch(`https://ipapi.co/${ip}/json/`);
+    const data = await response.json();
+
+    if (!data) {
+      throw new Error("Não foi possível identificar a localização");
+    }
+
+    return {
+      city: data.city,
+      country: data.country_name,
+      countryCode: data.country_code,
+      region: data.region_code,
+      regionName: data.region_name,
+      query: data.ip,
+      timezone: data.timezone,
+      zip: data.postal
+    }
   } catch (error) {
     if (error instanceof Error) {
       throw new Error("Erro ao buscar Localização: " + error.message);
