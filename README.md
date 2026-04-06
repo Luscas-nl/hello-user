@@ -1,87 +1,96 @@
-# Welcome to React Router!
+<p align="center">
+  <img width=120px height=120px src="public/favicon.ico"/>
+</p>
 
-A modern, production-ready template for building full-stack React applications using React Router.
+<h1 align="center"> Olá Mundo (Hello User) </h1>
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+<p align="center">
+  <img src="https://img.shields.io/badge/version-1.0-purple" />
+  <img src="https://img.shields.io/badge/license-MIT-green" />
+  <img src="https://img.shields.io/badge/made%20with-TypeScript-blue" />
+  <img src="https://img.shields.io/badge/framework-React%20Router%207-red" />
+  <img src="https://img.shields.io/badge/build-Vite-yellow" />
+</p>
 
-## Features
+Uma aplicação web interativa que identifica a localização do usuário e o cumprimenta em sua língua nativa, permitindo explorar saudações ao redor do globo através de um mapa interativo.
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+O projeto foca em experiência do usuário (UX) com uma interface vibrante e feedback em tempo real.
 
-## Getting Started
+## Sobre o projeto
+[![Live Demo](https://img.shields.io/badge/demo-online-brightgreen)](https://hello.eduardolucas.dev.br)
 
-### Installation
 
-Install the dependencies:
+O **Olá Mundo** foi desenvolvido como projeto de estudo e com o objetivo de explorar as capacidades do **React Router 7** (antigo Remix) em conjunto com o novo **Tailwind CSS 4**.
+
+A lógica principal envolve:
+1. Detectar o IP e a localização aproximada do usuário.
+2. Buscar a saudação correta para o código do país identificado via API externa.
+3. Renderizar um mapa interativo onde o usuário pode clicar em qualquer lugar do mundo para descobrir como se diz "Olá" naquela região.
+
+## Funcionalidades
+
+- **Geolocalização Automática**: Identifica cidade, país, IP e fuso horário logo ao entrar.
+- **Saudações Multilingues**: Tradução dinâmica da saudação baseada no país selecionado.
+- **Mapa Interativo**: Integração com **Leaflet** para seleção manual de locais.
+- **Interface Responsiva**: Design moderno utilizando a nova engine do Tailwind CSS 4.
+- **SSR & SPA**: Renderização no lado do servidor para performance e SEO.
+- **Docker Ready**: Configuração completa para deploy via containers.
+
+## Tecnologias utilizadas
+
+| Tecnologia | Finalidade |
+| :--- | :--- |
+| **React Router 7** | Framework para renderização híbrida e gerenciamento de rotas. |
+| **TypeScript** | Garantia de robustez e melhor experiência de desenvolvimento. |
+| **Tailwind CSS 4** | Design responsivo e moderno com foco em performance. |
+| **Leaflet** | Implementação do mapa interativo e marcações geográficas. |
+| **Vite** | Ambiente de desenvolvimento rápido e otimização de build. |
+| **Docker** | Facilitação do deploy e isolamento de ambiente. |
+
+## Preview
+
+<p align="center">
+  <img src="public/preview-home.png" width="280" />
+  <img src="public/preview-map.jpeg" width="280" />
+  <img src="public/preview-erro.png" width="280" />
+</p>
+
+## Como rodar localmente
 
 ```bash
+# Instalar dependências
 npm install
-```
 
-### Development
-
-Start the development server with HMR:
-
-```bash
+# Rodar em modo de desenvolvimento (HMR ativo)
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+> A aplicação estará disponível em ```http://localhost:5173```
 
-## Building for Production
+## Deploy com Docker
 
-Create a production build:
-
-```bash
-npm run build
-```
-
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
+Você pode subir o projeto rapidamente usando Docker:
 
 ```bash
-docker build -t my-app .
+# Build da imagem
+docker build -t hello-user .
 
-# Run the container
-docker run -p 3000:3000 my-app
+# Rodar o container
+docker run -p 3000:3000 hello-user
 ```
 
-The containerized application can be deployed to any platform that supports Docker, including:
+> O app estará acessível em ```http://localhost:3000```
 
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
+## Estrutura de Arquivos Interessante
 
-### DIY Deployment
+* ```/app/services/geo.service.ts```: Gerenciamento de chamadas para APIs de IP e Geocoding.
+* ```/app/services/hello.service.ts```: Integração com a API de saudações (HelloSalut).
+* ```/app/components/Map.tsx```: Componente isolado para o mapa utilizando Leaflet.
 
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
+## Licença
 
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
+Este projeto está sob a licença MIT.
 
 ---
 
-Built with ❤️ using React Router.
+Desenvolvido com 💜 por Eduardo Lucas
